@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command run, output (trim long tracebacks), and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version (`uv run python -V`), commit or version.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Data source involved (if any)
+      description: e.g. bls, bea, ecb. Publishers change formats; a dated example of the response helps.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Checks
+      options:
+        - label: I removed API keys, personal paths and any private data from the logs above.
+          required: true

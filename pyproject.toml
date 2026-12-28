@@ -1,0 +1,44 @@
+[project]
+name = "macro-research-lab"
+version = "0.5.0"
+description = "Local-first macroeconomic data and research platform: primary-source ingestion, append-only revision history, historical vintages and reproducible studies. Research only."
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "httpx>=0.27",
+  "duckdb>=1.1",
+  "pandas>=2.2",
+  "pydantic>=2.7",
+  "typer>=0.12",
+  "streamlit>=1.40",
+  "plotly>=5.24",
+  "openpyxl>=3.1.5",
+  "xlrd>=2.0.2",
+]
+
+[project.scripts]
+macro = "macro_lab.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/macro_lab"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]  # B008: typer.Option defaults are idiomatic
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits real public data sources (run explicitly with -m live)"]
+addopts = "-m 'not live'"

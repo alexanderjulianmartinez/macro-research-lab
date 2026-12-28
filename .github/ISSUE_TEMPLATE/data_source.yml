@@ -1,0 +1,27 @@
+name: New data source or series
+description: Propose an official source or indicator
+labels: [data-source]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Publisher and series
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: Terms of use URL
+      description: Link to the publisher's terms. Sources that forbid storage or automated access cannot be added.
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Access
+      description: Endpoint, format, whether a key or registration is needed, rate limits, release schedule.
+  - type: textarea
+    id: why
+    attributes:
+      label: Research use
+      description: What question would this help answer?

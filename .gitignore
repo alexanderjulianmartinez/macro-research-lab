@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+.env
+.DS_Store
+.env.*
+!.env.example
+*.duckdb
+*.duckdb.wal
+
+# Generated locally (reports, exports, new study results); commit deliberately with `git add -f`
+research/reports/*
+!research/reports/.gitkeep
+exports/*
+!exports/.gitkeep
+CLAUDE.local.md

@@ -1,0 +1,296 @@
+{
+  "$defs": {
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "indicator": {
+          "title": "Indicator",
+          "type": "string"
+        },
+        "measure": {
+          "title": "Measure",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "display": {
+          "title": "Display",
+          "type": "string"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "first_seen_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "When this lab first stored the value (upper bound on publication).",
+          "title": "First Seen At"
+        },
+        "vintage_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "backfill (latest-vintage history) | new | revision",
+          "title": "Vintage Kind"
+        }
+      },
+      "required": [
+        "indicator",
+        "measure",
+        "value",
+        "display",
+        "period",
+        "source",
+        "first_seen_at",
+        "vintage_kind"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "Freshness": {
+      "additionalProperties": false,
+      "properties": {
+        "data_as_of": {
+          "title": "Data As Of",
+          "type": "string"
+        },
+        "stale_or_missing_inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stale Or Missing Inputs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "data_as_of",
+        "stale_or_missing_inputs"
+      ],
+      "title": "Freshness",
+      "type": "object"
+    },
+    "Record": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "producer": {
+          "const": "macro-research-lab",
+          "default": "macro-research-lab",
+          "title": "Producer",
+          "type": "string"
+        },
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        },
+        "record_type": {
+          "enum": [
+            "assessment",
+            "financing_conditions",
+            "risk",
+            "hypothesis",
+            "catalyst",
+            "cross_asset_observation"
+          ],
+          "title": "Record Type",
+          "type": "string"
+        },
+        "assessment_timestamp": {
+          "title": "Assessment Timestamp",
+          "type": "string"
+        },
+        "geography": {
+          "const": "US",
+          "default": "US",
+          "title": "Geography",
+          "type": "string"
+        },
+        "desk": {
+          "title": "Desk",
+          "type": "string"
+        },
+        "methodology_version": {
+          "title": "Methodology Version",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "evidence_references": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence References",
+          "type": "array"
+        },
+        "contradictory_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictory Evidence",
+          "type": "array"
+        },
+        "freshness": {
+          "$ref": "#/$defs/Freshness"
+        },
+        "qualitative_confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "not_assessed"
+          ],
+          "title": "Qualitative Confidence",
+          "type": "string"
+        },
+        "horizon": {
+          "title": "Horizon",
+          "type": "string"
+        },
+        "affected_asset_classes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Asset Classes",
+          "type": "array"
+        },
+        "suggested_research_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggested Research Actions",
+          "type": "array"
+        },
+        "validation_status": {
+          "default": "unvalidated",
+          "enum": [
+            "unvalidated",
+            "reviewed",
+            "superseded"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "record_type",
+        "assessment_timestamp",
+        "desk",
+        "methodology_version",
+        "title",
+        "summary",
+        "evidence_references",
+        "contradictory_evidence",
+        "freshness",
+        "qualitative_confidence",
+        "horizon",
+        "affected_asset_classes",
+        "suggested_research_actions"
+      ],
+      "title": "Record",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_name": {
+      "const": "capital-lab.macro-research-export",
+      "default": "capital-lab.macro-research-export",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "producer": {
+      "const": "macro-research-lab",
+      "default": "macro-research-lab",
+      "title": "Producer",
+      "type": "string"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "source_assessment_id": {
+      "title": "Source Assessment Id",
+      "type": "string"
+    },
+    "inputs_sha256": {
+      "title": "Inputs Sha256",
+      "type": "string"
+    },
+    "advisory_only": {
+      "const": true,
+      "default": true,
+      "title": "Advisory Only",
+      "type": "boolean"
+    },
+    "disclaimer": {
+      "default": "Advisory research context only. Contains no allocation instructions, trade orders or investment-policy changes. Mechanisms and asset-class links are hypotheses requiring validation.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/Record"
+      },
+      "title": "Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at",
+    "source_assessment_id",
+    "inputs_sha256",
+    "records"
+  ],
+  "title": "Export",
+  "type": "object"
+}

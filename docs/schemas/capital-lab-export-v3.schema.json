@@ -1,0 +1,490 @@
+{
+  "$defs": {
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "geographies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Geographies",
+          "type": "array"
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        }
+      },
+      "required": [
+        "geographies",
+        "missing"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "indicator": {
+          "title": "Indicator",
+          "type": "string"
+        },
+        "measure": {
+          "title": "Measure",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "display": {
+          "title": "Display",
+          "type": "string"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "first_seen_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "When this lab first stored the value (upper bound on publication).",
+          "title": "First Seen At"
+        },
+        "vintage_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "backfill (latest-vintage history) | new | revision",
+          "title": "Vintage Kind"
+        }
+      },
+      "required": [
+        "indicator",
+        "measure",
+        "value",
+        "display",
+        "period",
+        "source",
+        "first_seen_at",
+        "vintage_kind"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "Freshness": {
+      "additionalProperties": false,
+      "properties": {
+        "data_as_of": {
+          "title": "Data As Of",
+          "type": "string"
+        },
+        "stale_or_missing_inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stale Or Missing Inputs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "data_as_of",
+        "stale_or_missing_inputs"
+      ],
+      "title": "Freshness",
+      "type": "object"
+    },
+    "Record": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "3.0.0",
+          "default": "3.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "producer": {
+          "const": "macro-research-lab",
+          "default": "macro-research-lab",
+          "title": "Producer",
+          "type": "string"
+        },
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        },
+        "record_type": {
+          "enum": [
+            "observation",
+            "assessment",
+            "financing_conditions",
+            "risk",
+            "hypothesis",
+            "catalyst",
+            "cross_asset_observation",
+            "signal",
+            "scenario",
+            "historical_finding",
+            "limitation",
+            "methodology_status",
+            "observation_uncertainty",
+            "international_assessment",
+            "sensitivity_assumption",
+            "shock",
+            "financial_conditions_dimension"
+          ],
+          "title": "Record Type",
+          "type": "string"
+        },
+        "content_class": {
+          "enum": [
+            "fact",
+            "descriptive_assessment",
+            "experimental_signal",
+            "historical_research",
+            "hypothetical_scenario",
+            "research_hypothesis",
+            "scheduled_event",
+            "limitation",
+            "methodology",
+            "sensitivity_assumption",
+            "validated_methodology"
+          ],
+          "title": "Content Class",
+          "type": "string"
+        },
+        "assessment_timestamp": {
+          "title": "Assessment Timestamp",
+          "type": "string"
+        },
+        "expires_at": {
+          "description": "UTC time after which the record must be treated as stale.",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "expiry_basis": {
+          "title": "Expiry Basis",
+          "type": "string"
+        },
+        "geography": {
+          "default": "US",
+          "enum": [
+            "US",
+            "EA",
+            "GB",
+            "JP",
+            "CA",
+            "CN",
+            "GLOBAL"
+          ],
+          "title": "Geography",
+          "type": "string"
+        },
+        "desk": {
+          "title": "Desk",
+          "type": "string"
+        },
+        "methodology_version": {
+          "title": "Methodology Version",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "evidence_references": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence References",
+          "type": "array"
+        },
+        "contradictory_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictory Evidence",
+          "type": "array"
+        },
+        "freshness": {
+          "$ref": "#/$defs/Freshness"
+        },
+        "qualitative_confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "not_assessed"
+          ],
+          "title": "Qualitative Confidence",
+          "type": "string"
+        },
+        "horizon": {
+          "title": "Horizon",
+          "type": "string"
+        },
+        "affected_asset_classes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Asset Classes",
+          "type": "array"
+        },
+        "suggested_research_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggested Research Actions",
+          "type": "array"
+        },
+        "validation_status": {
+          "default": "unvalidated",
+          "enum": [
+            "unvalidated",
+            "reviewed",
+            "superseded",
+            "historical_descriptive",
+            "forward_tracking"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "allocation_use": {
+          "description": "never_direct: must not directly influence allocation.",
+          "enum": [
+            "context_only",
+            "never_direct"
+          ],
+          "title": "Allocation Use",
+          "type": "string"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "record_id",
+        "record_type",
+        "content_class",
+        "assessment_timestamp",
+        "expires_at",
+        "expiry_basis",
+        "desk",
+        "methodology_version",
+        "title",
+        "summary",
+        "evidence_references",
+        "contradictory_evidence",
+        "freshness",
+        "qualitative_confidence",
+        "horizon",
+        "affected_asset_classes",
+        "suggested_research_actions",
+        "allocation_use"
+      ],
+      "title": "Record",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Always an empirical historical revision range, never a confidence interval.",
+          "title": "Label",
+          "type": "string"
+        },
+        "release_stage": {
+          "title": "Release Stage",
+          "type": "integer"
+        },
+        "range80": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Range80",
+          "type": "array"
+        },
+        "range90": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Range90",
+          "type": "array"
+        },
+        "historical_bias_mean": {
+          "title": "Historical Bias Mean",
+          "type": "number"
+        },
+        "n_periods": {
+          "title": "N Periods",
+          "type": "integer"
+        },
+        "oos_coverage_80": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Out-of-sample share of later revisions inside range80.",
+          "title": "Oos Coverage 80"
+        },
+        "methodology_version": {
+          "title": "Methodology Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "release_stage",
+        "range80",
+        "range90",
+        "historical_bias_mean",
+        "n_periods",
+        "oos_coverage_80",
+        "methodology_version"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_name": {
+      "const": "capital-lab.macro-research-export",
+      "default": "capital-lab.macro-research-export",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "3.0.0",
+      "default": "3.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "producer": {
+      "const": "macro-research-lab",
+      "default": "macro-research-lab",
+      "title": "Producer",
+      "type": "string"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "expires_at": {
+      "title": "Expires At",
+      "type": "string"
+    },
+    "methodology_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Methodology Versions",
+      "type": "object"
+    },
+    "source_assessment_id": {
+      "title": "Source Assessment Id",
+      "type": "string"
+    },
+    "inputs_sha256": {
+      "title": "Inputs Sha256",
+      "type": "string"
+    },
+    "advisory_only": {
+      "const": true,
+      "default": true,
+      "title": "Advisory Only",
+      "type": "boolean"
+    },
+    "disclaimer": {
+      "default": "Advisory research context only. Contains no allocation instructions, trade orders or investment-policy changes. Mechanisms and asset-class links are hypotheses requiring validation.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "compatibility": {
+      "default": "Readers must check the major version: 3.x readers accept 3.y files; reject other majors.",
+      "title": "Compatibility",
+      "type": "string"
+    },
+    "failure_behavior": {
+      "default": "If the newest export is missing, unreadable, fails schema validation, has an unknown major schema_version, or is past expires_at, treat macro context as unavailable: do not fall back to an older export silently, do not infer values, and surface the gap to the user. Records past their own expires_at are stale individually.",
+      "title": "Failure Behavior",
+      "type": "string"
+    },
+    "never_allocation_inputs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Never Allocation Inputs",
+      "type": "array"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/Record"
+      },
+      "title": "Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at",
+    "expires_at",
+    "methodology_versions",
+    "source_assessment_id",
+    "inputs_sha256",
+    "coverage",
+    "records"
+  ],
+  "title": "Export",
+  "type": "object"
+}
