@@ -375,3 +375,11 @@ def test_cli_degrades_gracefully_on_a_fresh_install():
     assert "could not run" in res.output
     res = r.invoke(app, ["study", "nope", "--no-save"])
     assert res.exit_code == 2
+
+
+def test_daily_briefing_covers_every_registered_profile():
+    """Regression: FX_DAILY/INDEX_DAILY were missing from KEY_MEASURE, so `macro daily` raised KeyError."""
+    from macro_lab.briefing import KEY_MEASURE
+    from macro_lab.registry import INDICATORS
+
+    assert {i.profile for i in INDICATORS} <= set(KEY_MEASURE)

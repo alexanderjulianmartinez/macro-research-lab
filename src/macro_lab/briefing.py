@@ -44,6 +44,8 @@ KEY_MEASURE = {
     Profile.POLICY_RATE: ("value", "%"),
     Profile.WEEKLY_COUNT: ("yoy_pct", "%"),
     Profile.WEEKLY_BALANCE: ("chg_4w", "$bn"),
+    Profile.INDEX_DAILY: ("value", ""),
+    Profile.FX_DAILY: ("value", ""),
 }
 MATERIAL = {
     Profile.PRICE_INDEX: 0.2,
@@ -83,7 +85,7 @@ def new_observations(store: Store, c: Ctx, since: datetime) -> tuple[list[str], 
         if ind is None:
             continue
         t = c.t[key]
-        col, unit = KEY_MEASURE[ind.profile]
+        col, unit = KEY_MEASURE.get(ind.profile, ("value", ""))  # a new profile must not break the briefing
         for _, r in grp[grp["change_kind"] == "new"].iterrows():
             ts = pd.Timestamp(r["period"])
             if ts not in t.index:

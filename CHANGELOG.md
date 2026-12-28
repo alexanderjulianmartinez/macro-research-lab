@@ -5,6 +5,8 @@ change between minor versions.
 
 ## 0.5.0 (unreleased): first public release
 
+- **Fix.** `macro daily` (and the scheduled daily and weekly runs) no longer fail with `KeyError: fx_daily` when
+  exchange-rate or daily index series receive new observations.
 - **License.** Released under the MIT License (`LICENSE`). The license covers the code only, not data
   downloaded from publishers.
 - **Public documentation.** New README, `ARCHITECTURE.md`, `RESEARCH_METHODOLOGY.md`, `DATA_SOURCES.md`
