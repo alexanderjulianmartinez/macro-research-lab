@@ -3,7 +3,7 @@
 All notable changes to this project. Versions are pre-1.0: CLI options, database tables and export fields may
 change between minor versions.
 
-## 0.5.0 (unreleased): first public release
+## 0.5.0 (2027-01-02): first public release
 
 - **Fix.** `macro daily` (and the scheduled daily and weekly runs) no longer fail with `KeyError: fx_daily` when
   exchange-rate or daily index series receive new observations.

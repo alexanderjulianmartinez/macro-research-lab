@@ -2,8 +2,8 @@
 
 Records describe evidence and research priorities. The schema forbids unknown fields, so allocation instructions,
 trade orders or policy changes cannot be added without a schema version change (tests assert this). Consumers
-read these files; this repository never writes into another system. The schema name is a historical identifier
-(the first consumer was the author's portfolio-research tool) and is kept for compatibility.
+read these files; this repository never writes into another system. The schema name is a fixed identifier kept
+for compatibility with existing files.
 
 v2 (2.0.0) adds `content_class` (so consumers can separate observed facts, descriptive assessments, experimental
 signals, historical research and hypothetical scenarios), `expires_at`/`expiry_basis` on every record and on the

@@ -1,12 +1,12 @@
 # Advisory export (`capital-lab.macro-research-export`, schema v3.0.0)
 
-A versioned JSON hand-off from Macro Research Lab to a downstream tool (a dashboard, notebook or personal
-portfolio-research system). **Advisory only.** Nothing in it is an allocation instruction, target weight, trade
+A versioned JSON hand-off from Macro Research Lab to a downstream tool (a dashboard, notebook or research
+system). **Advisory only.** Nothing in it is an allocation instruction, target weight, trade
 order or investment-policy change, and the strict schema (`extra="forbid"`) cannot carry one. This repository
 writes under `exports/capital-lab/` and never writes into any other system.
 
-The schema name and directory keep their original identifiers (`capital-lab…`; the first consumer was the
-author's private portfolio-research tool) so that existing files stay valid; nothing here depends on that tool.
+The schema name and directory are fixed identifiers, kept so that existing files stay valid. Nothing in this
+repository depends on any particular consumer.
 
 - Model: `src/macro_lab/export.py`. JSON Schema: `docs/schemas/capital-lab-export-v3.schema.json` (current); v2/v1
   schemas remain for older files.
